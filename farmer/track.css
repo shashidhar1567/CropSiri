@@ -1,0 +1,125 @@
+@charset "UTF-8";
+.my-progress-bar {
+  --primary: black;
+  --success: LimeGreen;
+  --neutral: LightSteelBlue;
+  --alert: Crimson;
+  --symbol-size: 25px;
+  --symbol-border-width: 3px;
+  --track-height: 3px;
+  --border-radius-rounded: 28px;
+  --step-text: clamp(0.625rem, 2vw, 1rem);
+  display: flex;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: fit-content;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.my-progress-bar--step {
+  display: flex;
+  position: relative;
+  width: 100%;
+}
+
+.my-progress-bar--step-wrap {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.my-progress-bar--step-text, .my-progress-bar--step-subtext {
+  container-name: progress-step;
+  font-size: clamp(0.625rem, 2vw, 1rem);
+}
+
+.my-progress-bar--step-track {
+  height: var(--track-height);
+  width: 100%;
+  display: flex;
+  background: var(--neutral);
+  margin-top: calc(var(--symbol-size) / 2);
+  border-radius: var(--border-radius-rounded);
+}
+
+@container progress-step (min-width: 700px) {
+  .my-progress-bar--step-text {
+    font-size: 2cqw;
+  }
+}
+.my-progress-bar--step:last-child {
+  width: fit-content;
+}
+
+.my-progress-bar--step:last-child .my-progress-bar--step-track {
+  display: none;
+}
+
+/*
+.my-progress-bar--step:before {
+    content: "";
+    display: inline-block;
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    background-color: var(--neutral);
+    z-index: -1;
+    top: calc( var(--symbol-size) / 2 + var(--symbol-border-width) );
+    right: 0;
+    left: 0;
+    margin-inline: auto;
+}
+*/
+.my-progress-bar--step-text {
+  position: relative;
+  margin-bottom: 10px;
+  margin-inline: auto;
+  display: block;
+  top: 10px;
+}
+
+.my-progress-bar--step--symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--symbol-size);
+  width: var(--symbol-size);
+  background: var(--neutral);
+  border: var(--symbol-border-width) solid var(--neutral);
+  border-radius: 50%;
+}
+
+[data-my-progress-bar-step=incomplete] .my-progress-bar--step-text, [data-my-progress-bar-step=incomplete] .my-progress-bar--step-subtext {
+  color: var(--neutral);
+}
+
+[data-my-progress-bar-step=complete].my-progress-bar--step:before {
+  background: var(--success);
+}
+[data-my-progress-bar-step=complete] .my-progress-bar--step--symbol {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+[data-my-progress-bar-step=complete] .my-progress-bar--step--symbol:before {
+  content: "✓";
+}
+[data-my-progress-bar-step=complete] .my-progress-bar--step-track {
+  background: var(--success);
+}
+
+[data-my-progress-bar-step=active] .my-progress-bar--step--symbol {
+  background: white;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+[data-my-progress-bar-step=active] .my-progress-bar--step--symbol:before {
+  content: "⬤";
+}
+[data-my-progress-bar-step=active] .my-progress-bar--step-track {
+  background: var(--primary);
+}
